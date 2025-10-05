@@ -21,4 +21,15 @@ model User {
   password  String
   createdAt DateTime @default(now()) 
   updatedAt DateTime @updatedAt 
+  blogs Blog[]
+}
+
+model Blog{
+  id Int @id @default(autoincrement())
+  title String
+  description String
+  adminId Int
+  admin User @relation(fields: [adminId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
