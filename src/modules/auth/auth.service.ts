@@ -1,12 +1,17 @@
 import { prisma } from "../../config/db";
+import { generateToken } from "./jwt";
+import { Response } from "express";
 
-const loginWithEmailAndPassword = async ({
-  email,
-  password,
-}: {
-  email: string;
-  password: string;
-}) => {
+const loginWithEmailAndPassword = async (
+  {
+    email,
+    password,
+  }: {
+    email: string;
+    password: string;
+  },
+  res: Response
+) => {
   const user = await prisma.user.findUnique({
     where: {
       email,
@@ -18,7 +23,14 @@ const loginWithEmailAndPassword = async ({
   }
 
   if (password === user.password) {
-    return user;
+    const token = generateToken(user?.id);
+    res.cookie("token", token, {
+      httpOnly: true,
+      sameSite: "strict",
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 10 * 60 * 1000,
+    });
+    return { ...user, token };
   } else {
     throw new Error("Password is incorrect!");
   }

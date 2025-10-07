@@ -1,9 +1,11 @@
+import cookieParser from "cookie-parser";
 import compression from "compression";
 import cors from "cors";
 import express from "express";
 import { userRouter } from "./modules/user/user.route";
 import { blogRouter } from "./modules/blog/blog.route";
 import { projectRouter } from "./modules/project/project.route";
+import { authRouter } from "./modules/auth/auth.route";
 
 const app = express();
 
@@ -18,10 +20,15 @@ app.use(
     credentials: true,
   })
 );
+app.use(compression());
+app.use(express.json());
+app.use(cookieParser());
 
+// API Routes
 app.use("/api/v1/user", userRouter);
 app.use("/api/v1/blog", blogRouter);
 app.use("/api/v1/project", projectRouter);
+app.use("/api/v1/auth", authRouter);
 
 // Default route for testing
 app.get("/", (_req, res) => {
