@@ -30,7 +30,13 @@ const loginWithEmailAndPassword = async (
       secure: process.env.NODE_ENV === "production",
       maxAge: 10 * 60 * 1000,
     });
-    return { ...user, token };
+    return {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      photo: user.photo,
+      token,
+    };
   } else {
     throw new Error("Password is incorrect!");
   }
