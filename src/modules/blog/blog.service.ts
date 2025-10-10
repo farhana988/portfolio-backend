@@ -9,14 +9,30 @@ const createBlog = async (payload: Prisma.BlogCreateInput): Promise<Blog> => {
   return result;
 };
 const getAllBlogs = async () => {
-  const result = await prisma.blog.findMany();
+  const result = await prisma.blog.findMany({
+    include: {
+      admin: {
+        select: {
+          name: true,
+          photo: true,
+        },
+      },
+    },
+  });
   return result;
 };
 
 const getBlogById = async (id: number) => {
   const result = await prisma.blog.findUnique({
     where: { id },
-    include: { admin: true },
+    include: {
+      admin: {
+        select: {
+          name: true,
+          photo: true,
+        },
+      },
+    },
   });
 
   return result;
