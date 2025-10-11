@@ -10,16 +10,16 @@ import { authRouter } from "./modules/auth/auth.route";
 const app = express();
 
 // Middleware
-app.use(cors()); // Enables Cross-Origin Resource Sharing
 app.use(compression()); // Compresses response bodies for faster delivery
 app.use(express.json()); // Parse incoming JSON requests
 
 app.use(
   cors({
-    origin: "http://localhost:3000",
+    origin: "http://localhost:3001",
     credentials: true,
   })
 );
+
 app.use(compression());
 app.use(express.json());
 app.use(cookieParser());

@@ -42,6 +42,17 @@ const loginWithEmailAndPassword = async (
   }
 };
 
+const logout = async (res: Response) => {
+  res.clearCookie("token", {
+    httpOnly: true,
+    sameSite: "strict",
+    secure: process.env.NODE_ENV === "production",
+  });
+
+  return { message: "Logged out successfully." };
+};
+
 export const AuthService = {
   loginWithEmailAndPassword,
+  logout,
 };
