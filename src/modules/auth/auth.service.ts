@@ -35,7 +35,8 @@ const loginWithEmailAndPassword = async (
     httpOnly: true,
     sameSite: "strict",
     secure: process.env.NODE_ENV === "production",
-    maxAge: 10 * 60 * 1000,
+    // maxAge: 4 * 60 * 60 * 1000, this 4 hr
+    maxAge: 24 * 60 * 60 * 1000,
   });
   return {
     id: user.id,

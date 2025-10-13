@@ -7,7 +7,8 @@ if (!secret) {
 }
 
 export const generateToken = (userId: number) => {
-  return jwt.sign({ userId }, secret, { expiresIn: "10m" });
+  // need to change this
+  return jwt.sign({ userId }, secret, { expiresIn: "1d" });
 };
 
 export const verifyToken = async (token: string): Promise<JwtPayload> => {
