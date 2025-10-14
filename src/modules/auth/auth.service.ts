@@ -33,10 +33,11 @@ const loginWithEmailAndPassword = async (
   const token = generateToken(user?.id);
   res.cookie("token", token, {
     httpOnly: true,
-    sameSite: "strict",
-    secure: process.env.NODE_ENV === "production",
+    sameSite: "none",
+    secure: true,
     // maxAge: 4 * 60 * 60 * 1000, this 4 hr
     maxAge: 24 * 60 * 60 * 1000,
+    path: "/",
   });
   return {
     id: user.id,
@@ -50,8 +51,9 @@ const loginWithEmailAndPassword = async (
 const logout = async (res: Response) => {
   res.clearCookie("token", {
     httpOnly: true,
-    sameSite: "strict",
-    secure: process.env.NODE_ENV === "production",
+    sameSite: "none",
+    secure: true,
+    path: "/",
   });
 
   return { message: "Logged out successfully." };
